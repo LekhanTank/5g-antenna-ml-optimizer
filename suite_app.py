@@ -53,25 +53,24 @@ from hfss_scripts import (
 # Page Config
 st.set_page_config(
     page_title="Optimization of 5G and beyond antenna using AI/ML",
-    page_icon="📡",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
-# Professional Styling
+# Layout styling
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
     html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
 
     .hero-banner {
-        background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #1D4ED8 100%);
+        background: #1B263B;
         padding: 24px 30px;
         border-radius: 12px;
         color: #FFFFFF;
         margin-bottom: 22px;
-        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
-        border: 1px solid #334155;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+        border: 1px solid #2D3E5E;
     }
     .hero-title {
         font-size: 2.05rem;
@@ -230,7 +229,7 @@ def plot_3d_radiation_pattern(theta_deg, e_db, h_db, title="3D Spherical Gain Pa
 # Top Hero Banner
 st.markdown("""
 <div class="hero-banner">
-    <div class="hero-title">📡 Optimization of 5G and beyond antenna using AI/ML</div>
+    <div class="hero-title">Optimization of 5G and beyond antenna using AI/ML</div>
     <p class="hero-sub">
         5G Sub-6 GHz C-Band (3.3 – 4.2 GHz) • Rectangular & Circular Patch Synthesis • Ground Plane Optimization •
         Gain & Radiation Patterns • LHS → Random Forest → PSO → Real Ansys HFSS 3D Verification
@@ -239,7 +238,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Sidebar Global Configuration
-st.sidebar.markdown("### 📡 5G C-Band Configuration")
+st.sidebar.markdown("### 5G C-Band Configuration")
 antenna_family = st.sidebar.selectbox(
     "Select Patch Antenna Type:",
     ["Rectangular Patch", "Circular Patch"],
@@ -271,29 +270,27 @@ else:
     sub_label = "Custom"
 
 st.sidebar.divider()
-st.sidebar.markdown("### ⚙️ Backend Status")
-hfss_available = os.path.exists(DEFAULT_AEDT_EXE)
+st.sidebar.markdown("### Backend Status")
+hfss_available = bool(DEFAULT_AEDT_EXE) and os.path.exists(DEFAULT_AEDT_EXE)
 st.sidebar.markdown(f"""
 * **Target Band:** 5G n78 C-Band (3.3–4.2 GHz)
 * **Surrogates:** 12 Random Forest Models (LHS 2,000/type)
 * **Optimizer:** Multi-Swarm PSO (300 Particles)
-* **Local Ansys HFSS:** {'🟢 Detected (2025 R2.4)' if hfss_available else '🟡 Script Export Mode'}
+* **Local Ansys HFSS:** {'Detected' if hfss_available else 'Script export mode (set AEDT_EXE)'}
 """)
 
 # 5 Navigation Tabs
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
-    "🔮 5G C-Band AI Synthesizer (PSO)",
-    "⚙️ Forward Analyzer & Math Trace",
-    "🔗 Visual Pipeline (LHS → RF → PSO → HFSS)",
-    "🧠 ML Accuracy & Time-Savings Benchmark",
-    "🔬 Real Ansys HFSS 3D & FEM Validation",
+    "5G C-Band AI Synthesizer (PSO)",
+    "Forward Analyzer & Math Trace",
+    "Visual Pipeline (LHS → RF → PSO → HFSS)",
+    "ML Accuracy & Time-Savings Benchmark",
+    "Real Ansys HFSS 3D & FEM Validation",
 ])
 
-# =========================================================================
 # TAB 1: 5G C-BAND INVERSE AI SYNTHESIZER (PSO)
-# =========================================================================
 with tab1:
-    st.subheader(f"🔮 Inverse 5G C-Band Synthesis — {antenna_family} ({sub_label}, εr={er_val})")
+    st.subheader(f"Inverse 5G C-Band Synthesis — {antenna_family} ({sub_label}, εr={er_val})")
     st.markdown(
         "Specify your desired **5G C-Band ($3.3 - 4.2\\text{ GHz}$)** targets including **Return Loss ($S_{11}$)**, "
         "**Minimum Gain (dBi)**, and **Minimum Bandwidth (MHz)**. The Multi-Swarm PSO explores patch and **ground plane ($L_g, W_g$)** "
@@ -312,7 +309,7 @@ with tab1:
     with c_in5:
         st.write("")
         st.write("")
-        run_btn = st.button("🚀 Synthesize Top 10", type="primary", use_container_width=True)
+        run_btn = st.button("Synthesize Top 10", type="primary", use_container_width=True)
 
     state_key = f"pso_res_{antenna_family}_{sub_label}_{er_val}"
     if state_key not in st.session_state or run_btn:
@@ -357,7 +354,7 @@ with tab1:
     st.plotly_chart(fig_conv, use_container_width=True)
 
     # Top 10 Candidate Table
-    st.markdown(f"#### 🏆 Top 10 Synthesized {antenna_family} Candidates (with Ground Plane Dimensions)")
+    st.markdown(f"#### Top 10 Synthesized {antenna_family} Candidates (with Ground Plane Dimensions)")
     st.dataframe(df_cands, use_container_width=True, hide_index=True)
 
     st.divider()
@@ -441,7 +438,7 @@ with tab1:
     exp_c1, exp_c2 = st.columns(2)
     with exp_c1:
         st.download_button(
-            label=f"💾 Download Ansys HFSS 3D Automation Script (.py) for {chosen_rank}",
+            label=f"Download Ansys HFSS 3D Automation Script (.py) for {chosen_rank}",
             data=hfss_code,
             file_name=f"{antenna_family.split()[0].lower()}_{chosen_rank.replace(' ', '_')}_hfss.py",
             mime="text/x-python",
@@ -449,7 +446,7 @@ with tab1:
         )
     with exp_c2:
         if hfss_available:
-            if st.button("⚡ Build & Solve This Candidate in Local Ansys HFSS Now (~70s)", use_container_width=True):
+            if st.button("Build & Solve This Candidate in Local Ansys HFSS Now (~70s)", use_container_width=True):
                 script_file = os.path.join(HFSS_DIR, "live_cand_run.py")
                 with open(script_file, "w") as f:
                     f.write(hfss_code)
@@ -464,11 +461,9 @@ with tab1:
                     st.warning("HFSS run completed — check hfss_real logs for details.")
 
 
-# =========================================================================
 # TAB 2: FORWARD ANALYZER & STEP-BY-STEP MATH TRACE
-# =========================================================================
 with tab2:
-    st.subheader(f"⚙️ Forward Dimension Analyzer & Mathematical Trace — {antenna_family}")
+    st.subheader(f"Forward Dimension Analyzer & Mathematical Trace — {antenna_family}")
     st.markdown(
         "Enter custom patch and **ground plane ($L_g, W_g$)** dimensions. View the **step-by-step electromagnetic equations**, "
         "**Random Forest ML prediction**, **3D CAD geometry**, **Gain & Bandwidth**, and **2D/3D Radiation Patterns**."
@@ -477,12 +472,12 @@ with tab2:
     fc1, fc2, fc3 = st.columns([1, 1, 1.1])
     if "Rectangular" in antenna_family:
         with fc1:
-            st.markdown("##### 🟨 Rectangular Patch Dimensions")
+            st.markdown("##### Rectangular Patch Dimensions")
             u_L = st.number_input("Patch Length L (mm):", 15.0, 45.0, 28.7, 0.1)
             u_W = st.number_input("Patch Width W (mm):", 18.0, 50.0, 34.4, 0.1)
             u_h = st.number_input("Substrate Thickness h (mm):", 0.5, 4.0, 1.5, 0.05)
         with fc2:
-            st.markdown("##### ⬛ Ground Plane & Feed")
+            st.markdown("##### Ground Plane & Feed")
             u_Lg = st.number_input("Ground Plane Length Lg (mm):", float(u_L + 4), 90.0, 52.0, 0.5)
             u_Wg = st.number_input("Ground Plane Width Wg (mm):", float(u_W + 4), 90.0, 58.0, 0.5)
             u_Wf = st.number_input("Feedline Width Wf (mm):", 1.0, 8.0, 4.6, 0.1)
@@ -498,11 +493,11 @@ with tab2:
         th_f, e_f, h_f, he_f, hh_f = generate_rectangular_radiation_pattern(u_L, u_W, u_h, er_val, phys_f["f0_GHz"], phys_f["Realized_Gain_dBi"], phys_f["FBR_dB"])
     else:
         with fc1:
-            st.markdown("##### 🟡 Circular Patch Dimensions")
+            st.markdown("##### Circular Patch Dimensions")
             u_a = st.number_input("Patch Radius a (mm):", 8.0, 30.0, 16.85, 0.05)
             u_h = st.number_input("Substrate Thickness h (mm):", 0.5, 4.0, 1.6, 0.05)
         with fc2:
-            st.markdown("##### ⬛ Ground Plane & Feed")
+            st.markdown("##### Ground Plane & Feed")
             u_Lg = st.number_input("Ground Plane Length Lg (mm):", float(2*u_a + 4), 90.0, 50.0, 0.5)
             u_Wg = st.number_input("Ground Plane Width Wg (mm):", float(2*u_a + 4), 90.0, 50.0, 0.5)
             u_Wf = st.number_input("Feedline Width Wf (mm):", 1.0, 8.0, 4.8, 0.1)
@@ -518,14 +513,14 @@ with tab2:
         th_f, e_f, h_f, he_f, hh_f = generate_circular_radiation_pattern(u_a, u_h, er_val, phys_f["f0_GHz"], phys_f["Realized_Gain_dBi"], phys_f["FBR_dB"])
 
     with fc3:
-        st.markdown("##### 📶 Sweep Window & Substrate")
+        st.markdown("##### Sweep Window & Substrate")
         swp_rng = st.slider("Analysis Band (GHz):", 2.5, 5.0, (3.0, 4.3), 0.05)
         st.info(f"**Substrate:** {sub_label} (εr={er_val}, tanδ={tand_val})\n\n**Ground Area:** `{u_Lg * u_Wg:.1f} mm²`\n\n**Ground Completeness:** `{phys_f['ground_completeness']*100:.0f}%`")
 
     st.divider()
 
     # Side-by-Side Physics vs Random Forest Output Cards
-    st.markdown("#### ⚖️ Physics Engine vs. Random Forest ML Surrogate Outputs")
+    st.markdown("#### Physics Engine vs. Random Forest ML Surrogate Outputs")
     m1, m2, m3, m4, m5, m6 = st.columns(6)
     m1.metric("Resonant Freq f0", f"{phys_f['f0_GHz']:.3f} GHz", delta=f"RF ML: {ml_f['f0']:.3f} GHz")
     m2.metric("Return Loss S11", f"{phys_f['S11_min_dB']:.2f} dB", delta=f"RF ML: {ml_f['s11']:.2f} dB")
@@ -554,9 +549,9 @@ with tab2:
         st.plotly_chart(plot_3d_radiation_pattern(th_f, e_f, h_f), use_container_width=True)
 
     # Step-by-Step Mathematical Trace
-    st.markdown("#### 🔍 Backend Step-by-Step Mathematical & ML Execution Trace")
+    st.markdown("#### Backend Step-by-Step Mathematical & ML Execution Trace")
     if "Rectangular" in antenna_family:
-        with st.expander("📐 Mathematical Execution Steps (Rectangular Patch Cavity & Ground Model)", expanded=True):
+        with st.expander("Mathematical Execution Steps (Rectangular Patch Cavity & Ground Model)", expanded=True):
             st.markdown(r"""
             1. **Effective Permittivity & Fringing Extension:**
                $$\varepsilon_{\text{eff}} = \frac{\varepsilon_r+1}{2} + \frac{\varepsilon_r-1}{2}\left(1+12\frac{h}{W}\right)^{-1/2}, \quad \Delta L = 0.412h\frac{(\varepsilon_{\text{eff}}+0.3)(\frac{W}{h}+0.264)}{(\varepsilon_{\text{eff}}-0.258)(\frac{W}{h}+0.8)}$$
@@ -576,7 +571,7 @@ with tab2:
             </div>
             """, unsafe_allow_html=True)
     else:
-        with st.expander("🟡 Mathematical Execution Steps (Circular Patch TM110 Bessel Cavity Model)", expanded=True):
+        with st.expander("Mathematical Execution Steps (Circular Patch TM110 Bessel Cavity Model)", expanded=True):
             st.markdown(r"""
             1. **Effective Radius ($a_{\text{eff}}$) & $TM_{110}$ Resonance ($\chi'_{11} = 1.84118$):**
                $$a_{\text{eff}} = a\sqrt{1 + \frac{2h}{\pi a\varepsilon_r}\left[\ln\left(\frac{\pi a}{2h}\right) + 1.7726\right]}, \quad f_0 = \frac{1.84118\,c}{2\pi a_{\text{eff}}\sqrt{\varepsilon_r}} \times k_{\text{ground}}(L_g, W_g)$$
@@ -595,11 +590,9 @@ with tab2:
             """, unsafe_allow_html=True)
 
 
-# =========================================================================
 # TAB 3: VISUAL PIPELINE EXPLORER (LHS -> PHYSICS -> RF -> PSO -> HFSS)
-# =========================================================================
 with tab3:
-    st.subheader("🔗 Visual System Architecture: How LHS, Random Forest, PSO & HFSS Connect")
+    st.subheader("Visual System Architecture: How LHS, Random Forest, PSO & HFSS Connect")
     st.markdown(
         "Understand what happens inside each node of the **Optimization of 5G and beyond antenna using AI/ML** pipeline, "
         "how data flows between nodes, and how every stage impacts accuracy and computation speed."
@@ -611,35 +604,35 @@ with tab3:
       <div style="display:flex; align-items:stretch; justify-content:space-between; gap:8px; min-width:860px;">
         <div style="flex:1; background:#EFF6FF; border:2px solid #2563EB; border-radius:10px; padding:12px; text-align:center;">
           <div style="font-size:0.72rem; font-weight:700; color:#1D4ED8; text-transform:uppercase;">Node 1 • Sampling</div>
-          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">🎲 LHS Generator</div>
+          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">LHS Generator</div>
           <div style="font-size:0.8rem; color:#334155;">2,000 stratified geometries<br>(Patch + Ground Lg, Wg)</div>
           <div style="margin-top:6px; font-size:0.72rem; background:#DBEAFE; color:#1E40AF; border-radius:6px; padding:3px 6px;">Zero blind spots</div>
         </div>
-        <div style="display:flex; align-items:center; font-size:1.5rem; font-weight:700; color:#2563EB;">➔</div>
+        <div style="display:flex; align-items:center; font-size:1.5rem; font-weight:700; color:#2563EB;">→</div>
         <div style="flex:1; background:#ECFDF5; border:2px solid #059669; border-radius:10px; padding:12px; text-align:center;">
           <div style="font-size:0.72rem; font-weight:700; color:#047857; text-transform:uppercase;">Node 2 • EM Physics</div>
-          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">📐 Cavity &amp; Bessel</div>
+          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">Cavity &amp; Bessel</div>
           <div style="font-size:0.8rem; color:#334155;">Computes f0, Rin, Z0,<br>Qt, Gain, HPBW, BW</div>
           <div style="margin-top:6px; font-size:0.72rem; background:#D1FAE5; color:#065F46; border-radius:6px; padding:3px 6px;">Training labels (&lt; 2s)</div>
         </div>
-        <div style="display:flex; align-items:center; font-size:1.5rem; font-weight:700; color:#059669;">➔</div>
+        <div style="display:flex; align-items:center; font-size:1.5rem; font-weight:700; color:#059669;">→</div>
         <div style="flex:1; background:#F5F3FF; border:2px solid #7C3AED; border-radius:10px; padding:12px; text-align:center;">
           <div style="font-size:0.72rem; font-weight:700; color:#6D28D9; text-transform:uppercase;">Node 3 • ML Surrogate</div>
-          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">🌲 Random Forest</div>
+          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">Random Forest</div>
           <div style="font-size:0.8rem; color:#334155;">12 models × 150 trees<br>99.2% f0 • 98% Gain</div>
           <div style="margin-top:6px; font-size:0.72rem; background:#EDE9FE; color:#5B21B6; border-radius:6px; padding:3px 6px;">0.001s evaluation</div>
         </div>
         <div style="display:flex; align-items:center; font-size:1.5rem; font-weight:700; color:#7C3AED;">⇄</div>
         <div style="flex:1; background:#FFFBEB; border:2px solid #D97706; border-radius:10px; padding:12px; text-align:center;">
           <div style="font-size:0.72rem; font-weight:700; color:#B45309; text-transform:uppercase;">Node 4 • Optimizer</div>
-          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">🐦 Multi-Swarm PSO</div>
+          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">Multi-Swarm PSO</div>
           <div style="font-size:0.8rem; color:#334155;">300 particles × 22 iter<br>6,600 queries in 1.4s</div>
           <div style="margin-top:6px; font-size:0.72rem; background:#FEF3C7; color:#92400E; border-radius:6px; padding:3px 6px;">Top 10 inverse designs</div>
         </div>
-        <div style="display:flex; align-items:center; font-size:1.5rem; font-weight:700; color:#D97706;">➔</div>
+        <div style="display:flex; align-items:center; font-size:1.5rem; font-weight:700; color:#D97706;">→</div>
         <div style="flex:1; background:#FEF2F2; border:2px solid #DC2626; border-radius:10px; padding:12px; text-align:center;">
           <div style="font-size:0.72rem; font-weight:700; color:#B91C1C; text-transform:uppercase;">Node 5 • 3D Validation</div>
-          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">🔬 Ansys HFSS FEM</div>
+          <div style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:4px 0;">Ansys HFSS FEM</div>
           <div style="font-size:0.8rem; color:#334155;">3D Tetrahedral Maxwell<br>S11 + 3D Gain Pattern</div>
           <div style="margin-top:6px; font-size:0.72rem; background:#FEE2E2; color:#991B1B; border-radius:6px; padding:3px 6px;">~1.1% error sign-off</div>
         </div>
@@ -652,7 +645,7 @@ with tab3:
     """, unsafe_allow_html=True)
 
     # Interactive Node Inspector
-    st.markdown("#### 🔍 Interactive Node Inspector (Click Any Stage to See What Happens Inside)")
+    st.markdown("#### Interactive Node Inspector (Click Any Stage to See What Happens Inside)")
     selected_node = st.radio(
         "Choose a Pipeline Node to Inspect:",
         [
@@ -670,7 +663,7 @@ with tab3:
     if "Node 1" in selected_node:
         with n_col1:
             st.markdown(r"""
-            ##### 🎲 What Happens Inside Node 1 (LHS)?
+            ##### Node 1: Latin Hypercube Sampling
             * **Role:** Generates **2,000 non-overlapping geometric combinations** for Rectangular Patch (`7` independent parameters) and Circular Patch (`6` independent parameters) across 4 substrates (Teflon, RT5880, RO4003C, FR-4).
             * **Why Not Random or Grid Search?** A uniform grid of just 5 steps across 7 variables needs $5^7 = 78,125$ runs! Random sampling leaves empty gaps and clusters. LHS divides every parameter into 2,000 equal strata and picks exactly once per stratum.
             * **How It Affects the Project:**
@@ -697,7 +690,7 @@ with tab3:
     elif "Node 2" in selected_node:
         with n_col1:
             st.markdown(r"""
-            ##### 📐 What Happens Inside Node 2 (EM Physics Engine)?
+            ##### Node 2: Analytical EM Model
             * **Role:** Evaluates every LHS geometry using **Transmission-Line / Cavity equations** (Rectangular $TM_{10}$) and **Bessel $J_1/J_0/J_2$ cavity equations** (Circular $TM_{110}$).
             * **Ground Plane & Losses Included:** Accounts for finite ground plane completeness ($L_g, W_g$), dielectric loss tangent ($\tan\delta$), copper skin losses, surface waves, and mismatch efficiency $(1 - |\Gamma|^2)$.
             * **How It Affects the Project:**
@@ -705,7 +698,7 @@ with tab3:
               * **Key Design Choice:** Labels include smooth impedance ($R_{\text{in}}, Z_0$) and quality factor ($Q_t$) so the ML model avoids the sharp logarithmic singularity of $S_{11}(\text{dB})$.
             """)
         with n_col2:
-            st.markdown("##### 📊 Node 2 Input → Output Mapping")
+            st.markdown("##### Node 2 Input → Output Mapping")
             st.table(pd.DataFrame([
                 {"Node Inputs": "Patch Geometry (L, W or a) + h", "Computed EM Output": "f0 (GHz), ΔL, a_eff"},
                 {"Node Inputs": "Feed Width Wf + Inset y0 / ρ0", "Computed EM Output": "Rin (Ω), Z0 (Ω), S11 (dB)"},
@@ -716,7 +709,7 @@ with tab3:
     elif "Node 3" in selected_node:
         with n_col1:
             st.markdown("""
-            ##### 🌲 What Happens Inside Node 3 (Random Forest Surrogates)?
+            ##### Node 3: Random Forest Surrogates
             * **Role:** Learns the non-linear mapping from **geometry + dimensionless ratios** ($L/W, W_f/h, y_0/L$) to RF outputs across **12 trained models** (6 per antenna family: `f0`, `Rin`, `Z0`, `Qt`, `Gain`, `HPBW`).
             * **How Tree Voting Works:** Each Random Forest uses **150 independent decision trees** trained on 66% of the LHS dataset (tested on 34%). Every tree partitions the geometry space and votes; averaging the 150 predictions eliminates overfitting.
             * **How It Affects the Project:**
@@ -739,26 +732,27 @@ with tab3:
     elif "Node 4" in selected_node:
         with n_col1:
             st.markdown("""
-            ##### 🐦 What Happens Inside Node 4 (Multi-Swarm PSO)?
+            ##### Node 4: Multi-Swarm PSO
             * **Role:** Solves the **Inverse Synthesis Problem** — turning user performance targets ($f_0, S_{11}, \text{Min Gain}, \text{Min BW}$) back into physical dimensions.
             * **Why "One-to-Many" Needs Multi-Swarm PSO:** Multiple different combinations of patch size, thickness $h$, and ground plane $L_g \times W_g$ can resonate at $3.5\text{ GHz}$. A single optimizer gives only 1 rigid geometry.
             * **How It Works:** Spawns **10 sub-swarms** stratified across substrate thicknesses ($0.9 - 2.3\text{ mm}$), each with **30 particles** flying for **22 iterations** ($w=0.65, c_1=1.4, c_2=1.4$). At every iteration, particles query the Random Forest models (`6,600` total evaluations in **~1.4s**), then filter for diversity to output the **Top 10 distinct candidates**.
             """)
         with n_col2:
             # Show live convergence or representative convergence curve
-            if f"pso_res_{antenna_family}_{sub_label}_{er_val}" in st.session_state:
-                _, hist_plot = st.session_state[f"pso_res_{antenna_family}_{sub_label}_{er_val}"]
+            pso_key = f"pso_res_{antenna_family}_{sub_label}_{er_val}"
+            if pso_key in st.session_state:
+                _, hist_plot = st.session_state[pso_key]
+                fig_p = go.Figure(go.Scatter(x=list(range(1, len(hist_plot) + 1)), y=hist_plot, mode="lines+markers", line=dict(color="#D97706", width=3)))
+                fig_p.update_layout(title="PSO Objective Cost per Iteration", xaxis_title="Iteration", yaxis_title="Objective Cost", height=320, margin=dict(l=20, r=20, t=40, b=20), template="plotly_white")
+                st.plotly_chart(fig_p, use_container_width=True)
             else:
-                hist_plot = [42.0 * np.exp(-0.22 * i) + 0.85 for i in range(22)]
-            fig_p = go.Figure(go.Scatter(x=list(range(1, len(hist_plot) + 1)), y=hist_plot, mode="lines+markers", line=dict(color="#D97706", width=3)))
-            fig_p.update_layout(title="PSO Swarm Penalty Reduction Across Iterations", xaxis_title="Iteration", yaxis_title="Objective Cost", height=320, margin=dict(l=20, r=20, t=40, b=20), template="plotly_white")
-            st.plotly_chart(fig_p, use_container_width=True)
+                st.info("Run PSO synthesis in the first tab to view the live convergence curve.")
 
     else:
         with n_col1:
             st.markdown(r"""
-            ##### 🔬 What Happens Inside Node 5 (Ansys HFSS 3D Verification)?
-            * **Role:** The **industrial ground-truth sign-off**. Takes the top candidate dimensions synthesized by Node 4 and builds the full 3D geometry in **Ansys Electronics Desktop (`ansysedtsv.exe`)**.
+            ##### Node 5: ANSYS HFSS Verification
+            * **Role:** The **full-wave FEM reference**. Takes the top candidate dimensions synthesized by Node 4 and builds the full 3D geometry in **Ansys Electronics Desktop (`ansysedtsv.exe`)**.
             * **What HFSS Captures That Formulas Miss:**
               * Volumetric 3D tetrahedral FEM meshing of Maxwell's curl equations.
               * Exact current crowding around the inset slot cutout, finite ground plane edge diffraction, and surface-wave losses.
@@ -776,7 +770,7 @@ with tab3:
     st.divider()
 
     # Visual Sankey Data & Speed Flow Diagram
-    st.markdown("#### 🌊 Visual Flow of Evaluations & Latency Across Pipeline Nodes")
+    st.markdown("#### Visual Flow of Evaluations & Latency Across Pipeline Nodes")
     fig_sankey = go.Figure(data=[go.Sankey(
         node=dict(
             pad=18, thickness=22, line=dict(color="#1E293B", width=1),
@@ -807,11 +801,9 @@ with tab3:
     st.plotly_chart(fig_sankey, use_container_width=True)
 
 
-# =========================================================================
 # TAB 4: ML ACCURACY & CONVENTIONAL VS AI TIME BENCHMARK
-# =========================================================================
 with tab4:
-    st.subheader("🧠 Random Forest Accuracy & Conventional vs. AI Time-Savings Benchmark")
+    st.subheader("Random Forest Accuracy & Conventional vs. AI Time-Savings Benchmark")
 
     metrics_file = os.path.join(MODELS_DIR, "all_rf_metrics.json")
     if os.path.exists(metrics_file):
@@ -821,7 +813,7 @@ with tab4:
         sel_m_key = "rectangular" if "Rectangular" in antenna_family else "circular"
         m_set = all_m[sel_m_key]
 
-        st.markdown(f"#### ⚡ Random Forest Surrogate Accuracy — {antenna_family} (2,000 LHS Samples, 66/34 Split)")
+        st.markdown(f"#### Random Forest Surrogate Accuracy — {antenna_family} (2,000 LHS Samples, 66/34 Split)")
         a1, a2, a3, a4, a5 = st.columns(5)
         a1.metric("Resonant Freq (f0)", f"{m_set['f0']['accuracy_mape_pct']}%", delta=f"R² = {m_set['f0']['r2_score']}")
         a2.metric("Antenna Gain (dBi)", f"{m_set['gain']['accuracy_mape_pct']}%", delta=f"R² = {m_set['gain']['r2_score']}")
@@ -836,14 +828,14 @@ with tab4:
         st.plotly_chart(fig_fi, use_container_width=True)
 
     st.divider()
-    st.markdown("#### ⏱️ Conventional HFSS Method vs. Our AI + PSO Method (Time & Efficiency)")
+    st.markdown("#### ⏱ HFSS Sweep vs. RF + PSO Benchmark (Time & Efficiency)")
 
     cmp_rows = [
-        {"Metric": "Single Design Evaluation Time", "Conventional Method (Ansys HFSS Solo)": "~70 seconds / run", "Our AI + PSO Platform": "0.001 seconds / evaluation"},
-        {"Metric": "1,500-Design Exploration", "Conventional Method (Ansys HFSS Solo)": "~29.2 Hours (1.2+ Days)", "Our AI + PSO Platform": "~1.4 Seconds"},
-        {"Metric": "Top 10 Multi-Candidate Synthesis", "Conventional Method (Ansys HFSS Solo)": "Manual Sweep (1–2 Weeks)", "Our AI + PSO Platform": "1.4 Seconds (Automatic)"},
-        {"Metric": "Validation Accuracy vs. HFSS", "Conventional Method (Ansys HFSS Solo)": "Baseline Ground Truth", "Our AI + PSO Platform": "1.14% Freq Error (3.46 vs 3.50 GHz)"},
-        {"Metric": "Computation Time Saved", "Conventional Method (Ansys HFSS Solo)": "0% (Baseline)", "Our AI + PSO Platform": "99.98% Reduction (>70,000× Faster)"},
+        {"Metric": "Single Design Evaluation Time", "Conventional Method (Ansys HFSS Solo)": "~70 seconds / run", "RF Surrogate + PSO": "0.001 seconds / evaluation"},
+        {"Metric": "1,500-Design Exploration", "Conventional Method (Ansys HFSS Solo)": "~29.2 Hours (1.2+ Days)", "RF Surrogate + PSO": "~1.4 Seconds"},
+        {"Metric": "Top 10 Multi-Candidate Synthesis", "Conventional Method (Ansys HFSS Solo)": "Manual Sweep (1–2 Weeks)", "RF Surrogate + PSO": "1.4 Seconds (Automatic)"},
+        {"Metric": "Validation Accuracy vs. HFSS", "Conventional Method (Ansys HFSS Solo)": "Baseline Ground Truth", "RF Surrogate + PSO": "1.14% Freq Error (3.46 vs 3.50 GHz)"},
+        {"Metric": "Computation Time Saved", "Conventional Method (Ansys HFSS Solo)": "0% (Baseline)", "RF Surrogate + PSO": "99.98% Reduction (>70,000× Faster)"},
     ]
     st.table(pd.DataFrame(cmp_rows))
 
@@ -853,7 +845,7 @@ with tab4:
         hfss_sec = n_eval * 70.0
         ai_sec = 1.4 * (n_eval / 1500.0)
         saved_hrs = (hfss_sec - ai_sec) / 3600.0
-        st.success(f"**Conventional HFSS Duration:** `{hfss_sec/3600:.1f} Hours`\n\n**Our AI Duration:** `{ai_sec:.2f} Seconds`\n\n**Total Time Saved:** **`{saved_hrs:.1f} Hours` ({saved_hrs/24:.1f} Days)**")
+        st.success(f"**Conventional HFSS Duration:** `{hfss_sec/3600:.1f} Hours`\n\n**RF + PSO Duration:** `{ai_sec:.2f} Seconds`\n\n**Total Time Saved:** **`{saved_hrs:.1f} Hours` ({saved_hrs/24:.1f} Days)**")
     with roi_c2:
         t_df = pd.DataFrame({
             "Method": ["Conventional Ansys HFSS", "AI/ML Engine (RF + PSO)"],
@@ -869,11 +861,9 @@ with tab4:
         st.plotly_chart(fig_t, use_container_width=True)
 
 
-# =========================================================================
 # TAB 5: REAL ANSYS HFSS 3D MODELS & FULL-WAVE FEM VALIDATION
-# =========================================================================
 with tab5:
-    st.subheader("🔬 Real Ansys Electronics Desktop Student 2025 R2.4 — 3D Models & Solved Benchmarks")
+    st.subheader("Real Ansys Electronics Desktop Student 2025 R2.4 — 3D Models & Solved Benchmarks")
     st.markdown("All results below are **genuine, locally solved 3D Finite Element Method (FEM) outputs** exported directly from **Ansys HFSS (`ansysedtsv.exe`)**, compared side-by-side against our Physics + AI models.")
 
     hfss_tab_choice = st.radio(
@@ -929,7 +919,7 @@ with tab5:
         st.image(img_file, caption="Actual 3D Model Exported from Ansys HFSS Student 2025 R2.4", use_container_width=True)
         if os.path.exists(aedt_file):
             with open(aedt_file, "rb") as af:
-                st.download_button("💾 Download Solved Ansys HFSS Project (.aedt)", data=af.read(), file_name=os.path.basename(aedt_file), use_container_width=True)
+                st.download_button("Download Solved Ansys HFSS Project (.aedt)", data=af.read(), file_name=os.path.basename(aedt_file), use_container_width=True)
     with hc2:
         fig_ov = go.Figure()
         fig_ov.add_trace(go.Scatter(x=f_ai, y=s_ai, mode="lines", name="AI / Physics Model S11", line=dict(color="#2563EB", width=3)))

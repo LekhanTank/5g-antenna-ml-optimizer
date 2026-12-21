@@ -1,0 +1,318 @@
+{
+    "rectangular": {
+        "f0": {
+            "name": "Resonant Frequency (GHz)",
+            "accuracy_mape_pct": 99.23,
+            "r2_score": 0.9975,
+            "mae": 0.0292,
+            "feature_importances": {
+                "Patch_Length_mm": 0.56763,
+                "Patch_Width_mm": 0.00022,
+                "Substrate_Thickness_mm": 0.00169,
+                "Relative_Permittivity": 0.17307,
+                "Loss_Tangent": 0.25586,
+                "Ground_Plane_Length_mm": 0.0002,
+                "Ground_Plane_Width_mm": 0.00028,
+                "Feed_Width_mm": 0.00018,
+                "Inset_Notch_Depth_mm": 0.00014,
+                "L_W_Ratio": 0.00018,
+                "Wf_h_Ratio": 0.00042,
+                "y0_L_Ratio": 0.00014
+            }
+        },
+        "rin": {
+            "name": "Input Resistance (Ohm)",
+            "accuracy_mape_pct": 93.72,
+            "r2_score": 0.982,
+            "mae": 6.3511,
+            "feature_importances": {
+                "Patch_Length_mm": 0.00244,
+                "Patch_Width_mm": 0.00331,
+                "Substrate_Thickness_mm": 0.002,
+                "Relative_Permittivity": 0.01998,
+                "Loss_Tangent": 0.01742,
+                "Ground_Plane_Length_mm": 0.00231,
+                "Ground_Plane_Width_mm": 0.00222,
+                "Feed_Width_mm": 0.00204,
+                "Inset_Notch_Depth_mm": 0.00366,
+                "L_W_Ratio": 0.51018,
+                "Wf_h_Ratio": 0.00206,
+                "y0_L_Ratio": 0.43236
+            }
+        },
+        "z0": {
+            "name": "Feedline Impedance Z0 (Ohm)",
+            "accuracy_mape_pct": 99.52,
+            "r2_score": 0.9992,
+            "mae": 0.2742,
+            "feature_importances": {
+                "Patch_Length_mm": 8e-05,
+                "Patch_Width_mm": 7e-05,
+                "Substrate_Thickness_mm": 8e-05,
+                "Relative_Permittivity": 0.11414,
+                "Loss_Tangent": 0.1084,
+                "Ground_Plane_Length_mm": 7e-05,
+                "Ground_Plane_Width_mm": 9e-05,
+                "Feed_Width_mm": 0.00016,
+                "Inset_Notch_Depth_mm": 8e-05,
+                "L_W_Ratio": 7e-05,
+                "Wf_h_Ratio": 0.77669,
+                "y0_L_Ratio": 8e-05
+            }
+        },
+        "qt": {
+            "name": "Total Quality Factor (Q)",
+            "accuracy_mape_pct": 97.69,
+            "r2_score": 0.9881,
+            "mae": 0.4871,
+            "feature_importances": {
+                "Patch_Length_mm": 0.15287,
+                "Patch_Width_mm": 0.00271,
+                "Substrate_Thickness_mm": 0.58946,
+                "Relative_Permittivity": 0.1254,
+                "Loss_Tangent": 0.11242,
+                "Ground_Plane_Length_mm": 0.00288,
+                "Ground_Plane_Width_mm": 0.00212,
+                "Feed_Width_mm": 0.00158,
+                "Inset_Notch_Depth_mm": 0.00362,
+                "L_W_Ratio": 0.00342,
+                "Wf_h_Ratio": 0.00184,
+                "y0_L_Ratio": 0.00169
+            }
+        },
+        "gain": {
+            "name": "Antenna Gain (dBi)",
+            "accuracy_mape_pct": 97.79,
+            "r2_score": 0.9887,
+            "mae": 0.1136,
+            "feature_importances": {
+                "Patch_Length_mm": 0.04314,
+                "Patch_Width_mm": 0.00122,
+                "Substrate_Thickness_mm": 0.04547,
+                "Relative_Permittivity": 0.57875,
+                "Loss_Tangent": 0.26688,
+                "Ground_Plane_Length_mm": 0.00558,
+                "Ground_Plane_Width_mm": 0.00751,
+                "Feed_Width_mm": 0.00086,
+                "Inset_Notch_Depth_mm": 0.00106,
+                "L_W_Ratio": 0.04647,
+                "Wf_h_Ratio": 0.00237,
+                "y0_L_Ratio": 0.00068
+            }
+        },
+        "hpbw": {
+            "name": "Beamwidth HPBW (deg)",
+            "accuracy_mape_pct": 99.62,
+            "r2_score": 0.9985,
+            "mae": 0.3895,
+            "feature_importances": {
+                "Patch_Length_mm": 0.00016,
+                "Patch_Width_mm": 0.00192,
+                "Substrate_Thickness_mm": 0.00431,
+                "Relative_Permittivity": 0.51423,
+                "Loss_Tangent": 0.46609,
+                "Ground_Plane_Length_mm": 0.00014,
+                "Ground_Plane_Width_mm": 0.00014,
+                "Feed_Width_mm": 7e-05,
+                "Inset_Notch_Depth_mm": 8e-05,
+                "L_W_Ratio": 0.01268,
+                "Wf_h_Ratio": 0.00011,
+                "y0_L_Ratio": 7e-05
+            }
+        },
+        "s11": {
+            "name": "Return Loss S11 (dB, via RF Impedance)",
+            "accuracy_mape_pct": 89.38,
+            "r2_score": 0.7956,
+            "mae": 1.7066,
+            "feature_importances": {
+                "Patch_Length_mm": 0.00244,
+                "Patch_Width_mm": 0.00331,
+                "Substrate_Thickness_mm": 0.002,
+                "Relative_Permittivity": 0.01998,
+                "Loss_Tangent": 0.01742,
+                "Ground_Plane_Length_mm": 0.00231,
+                "Ground_Plane_Width_mm": 0.00222,
+                "Feed_Width_mm": 0.00204,
+                "Inset_Notch_Depth_mm": 0.00366,
+                "L_W_Ratio": 0.51018,
+                "Wf_h_Ratio": 0.00206,
+                "y0_L_Ratio": 0.43236
+            }
+        },
+        "bw": {
+            "name": "10-dB Bandwidth (MHz, via RF Q & Impedance)",
+            "accuracy_mape_pct": 83.77,
+            "r2_score": 0.9507,
+            "mae": 7.86,
+            "feature_importances": {
+                "Patch_Length_mm": 0.15287,
+                "Patch_Width_mm": 0.00271,
+                "Substrate_Thickness_mm": 0.58946,
+                "Relative_Permittivity": 0.1254,
+                "Loss_Tangent": 0.11242,
+                "Ground_Plane_Length_mm": 0.00288,
+                "Ground_Plane_Width_mm": 0.00212,
+                "Feed_Width_mm": 0.00158,
+                "Inset_Notch_Depth_mm": 0.00362,
+                "L_W_Ratio": 0.00342,
+                "Wf_h_Ratio": 0.00184,
+                "y0_L_Ratio": 0.00169
+            }
+        }
+    },
+    "circular": {
+        "f0": {
+            "name": "Resonant Frequency (GHz)",
+            "accuracy_mape_pct": 99.29,
+            "r2_score": 0.9981,
+            "mae": 0.0258,
+            "feature_importances": {
+                "Patch_Radius_mm": 0.65755,
+                "Substrate_Thickness_mm": 0.00129,
+                "Relative_Permittivity": 0.2056,
+                "Loss_Tangent": 0.13347,
+                "Ground_Plane_Length_mm": 0.00022,
+                "Ground_Plane_Width_mm": 0.00024,
+                "Feed_Width_mm": 0.00018,
+                "Feed_Radial_Offset_mm": 0.00012,
+                "a_h_Ratio": 0.00069,
+                "Wf_h_Ratio": 0.00053,
+                "rho0_a_Ratio": 0.00012
+            }
+        },
+        "rin": {
+            "name": "Input Resistance (Ohm)",
+            "accuracy_mape_pct": 97.05,
+            "r2_score": 0.9962,
+            "mae": 2.0012,
+            "feature_importances": {
+                "Patch_Radius_mm": 0.00044,
+                "Substrate_Thickness_mm": 0.00244,
+                "Relative_Permittivity": 0.17639,
+                "Loss_Tangent": 0.09909,
+                "Ground_Plane_Length_mm": 0.00048,
+                "Ground_Plane_Width_mm": 0.00039,
+                "Feed_Width_mm": 0.0005,
+                "Feed_Radial_Offset_mm": 0.00246,
+                "a_h_Ratio": 0.01719,
+                "Wf_h_Ratio": 0.00079,
+                "rho0_a_Ratio": 0.69985
+            }
+        },
+        "z0": {
+            "name": "Feedline Impedance Z0 (Ohm)",
+            "accuracy_mape_pct": 99.49,
+            "r2_score": 0.9989,
+            "mae": 0.2928,
+            "feature_importances": {
+                "Patch_Radius_mm": 7e-05,
+                "Substrate_Thickness_mm": 0.0001,
+                "Relative_Permittivity": 0.09702,
+                "Loss_Tangent": 0.11553,
+                "Ground_Plane_Length_mm": 0.0001,
+                "Ground_Plane_Width_mm": 0.00011,
+                "Feed_Width_mm": 0.00012,
+                "Feed_Radial_Offset_mm": 8e-05,
+                "a_h_Ratio": 9e-05,
+                "Wf_h_Ratio": 0.78671,
+                "rho0_a_Ratio": 8e-05
+            }
+        },
+        "qt": {
+            "name": "Total Quality Factor (Q)",
+            "accuracy_mape_pct": 99.48,
+            "r2_score": 0.9988,
+            "mae": 0.1302,
+            "feature_importances": {
+                "Patch_Radius_mm": 0.00026,
+                "Substrate_Thickness_mm": 0.00024,
+                "Relative_Permittivity": 0.13432,
+                "Loss_Tangent": 0.1242,
+                "Ground_Plane_Length_mm": 8e-05,
+                "Ground_Plane_Width_mm": 0.00014,
+                "Feed_Width_mm": 0.00013,
+                "Feed_Radial_Offset_mm": 9e-05,
+                "a_h_Ratio": 0.74013,
+                "Wf_h_Ratio": 0.0002,
+                "rho0_a_Ratio": 0.0002
+            }
+        },
+        "gain": {
+            "name": "Antenna Gain (dBi)",
+            "accuracy_mape_pct": 98.07,
+            "r2_score": 0.9932,
+            "mae": 0.0861,
+            "feature_importances": {
+                "Patch_Radius_mm": 0.01115,
+                "Substrate_Thickness_mm": 0.00082,
+                "Relative_Permittivity": 0.37598,
+                "Loss_Tangent": 0.52411,
+                "Ground_Plane_Length_mm": 0.00569,
+                "Ground_Plane_Width_mm": 0.00584,
+                "Feed_Width_mm": 0.00055,
+                "Feed_Radial_Offset_mm": 0.00063,
+                "a_h_Ratio": 0.07419,
+                "Wf_h_Ratio": 0.00055,
+                "rho0_a_Ratio": 0.00049
+            }
+        },
+        "hpbw": {
+            "name": "Beamwidth HPBW (deg)",
+            "accuracy_mape_pct": 99.84,
+            "r2_score": 0.9993,
+            "mae": 0.1633,
+            "feature_importances": {
+                "Patch_Radius_mm": 0.00011,
+                "Substrate_Thickness_mm": 4e-05,
+                "Relative_Permittivity": 0.50282,
+                "Loss_Tangent": 0.48675,
+                "Ground_Plane_Length_mm": 5e-05,
+                "Ground_Plane_Width_mm": 3e-05,
+                "Feed_Width_mm": 4e-05,
+                "Feed_Radial_Offset_mm": 3e-05,
+                "a_h_Ratio": 0.01006,
+                "Wf_h_Ratio": 4e-05,
+                "rho0_a_Ratio": 3e-05
+            }
+        },
+        "s11": {
+            "name": "Return Loss S11 (dB, via RF Impedance)",
+            "accuracy_mape_pct": 93.92,
+            "r2_score": 0.887,
+            "mae": 1.1807,
+            "feature_importances": {
+                "Patch_Radius_mm": 0.00044,
+                "Substrate_Thickness_mm": 0.00244,
+                "Relative_Permittivity": 0.17639,
+                "Loss_Tangent": 0.09909,
+                "Ground_Plane_Length_mm": 0.00048,
+                "Ground_Plane_Width_mm": 0.00039,
+                "Feed_Width_mm": 0.0005,
+                "Feed_Radial_Offset_mm": 0.00246,
+                "a_h_Ratio": 0.01719,
+                "Wf_h_Ratio": 0.00079,
+                "rho0_a_Ratio": 0.69985
+            }
+        },
+        "bw": {
+            "name": "10-dB Bandwidth (MHz, via RF Q & Impedance)",
+            "accuracy_mape_pct": 92.63,
+            "r2_score": 0.9865,
+            "mae": 3.38,
+            "feature_importances": {
+                "Patch_Radius_mm": 0.00026,
+                "Substrate_Thickness_mm": 0.00024,
+                "Relative_Permittivity": 0.13432,
+                "Loss_Tangent": 0.1242,
+                "Ground_Plane_Length_mm": 8e-05,
+                "Ground_Plane_Width_mm": 0.00014,
+                "Feed_Width_mm": 0.00013,
+                "Feed_Radial_Offset_mm": 9e-05,
+                "a_h_Ratio": 0.74013,
+                "Wf_h_Ratio": 0.0002,
+                "rho0_a_Ratio": 0.0002
+            }
+        }
+    }
+}
